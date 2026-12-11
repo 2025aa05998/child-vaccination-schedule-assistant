@@ -47,6 +47,20 @@ class AssistantTests(unittest.TestCase):
         self.bot.reply("yes")
         self.assertEqual(self.bot.session.doses[("DTaP", "1")], date(2025, 3, 5))
 
+    def test_ambiguous_correction_asks_for_dose(self):
+        answer = self.bot.reply("change it to 2025-03-05 instead")
+        self.assertIn("Which vaccine and dose", answer)
+        self.assertFalse(self.bot.session.doses)
+
+    def test_mock_service_failure_preserves_pending_change_for_retry(self):
+        self.bot.reply("DTaP dose 1 on 2025-03-02")
+        self.bot.service.fail_next_write = True
+        answer = self.bot.reply("yes")
+        self.assertIn("No dose was saved", answer)
+        self.assertFalse(self.bot.session.doses)
+        self.bot.reply("yes")
+        self.assertEqual(self.bot.session.doses[("DTaP", "1")], date(2025, 3, 2))
+
     def test_correction_recalculates_next_dose_eligibility(self):
         self.bot.session.doses[("DTaP", "1")] = date(2025, 5, 1)
         self.assertIn("2", [item["dose"] for item in self.bot.due(date(2025, 5, 29)) if item["name"] == "DTaP"])

@@ -9,6 +9,11 @@ from pathlib import Path
 import re
 from typing import Any
 
+try:
+    from src.mock_service import MockHistoryService, MockServiceError
+except ModuleNotFoundError:
+    from mock_service import MockHistoryService, MockServiceError
+
 ROOT = Path(__file__).resolve().parents[1]
 SCHEDULE_PATH = ROOT / "data" / "sample_schedule.json"
 
@@ -26,9 +31,10 @@ class Session:
 class VaccineAssistant:
     """Rule-based dialogue manager and mock record service."""
 
-    def __init__(self, schedule_path: Path = SCHEDULE_PATH):
+    def __init__(self, schedule_path: Path = SCHEDULE_PATH, service: MockHistoryService | None = None):
         self.schedule = json.loads(schedule_path.read_text())
         self.session = Session()
+        self.service = service or MockHistoryService()
 
     @staticmethod
     def _parse_date(value: str) -> date | None:
@@ -111,12 +117,17 @@ class VaccineAssistant:
     def _apply(self, data: dict[str, Any]) -> str:
         if re.search(r"\b(yes|confirm)\b", data.get("text", ""), re.I) and self.session.pending:
             key, administered = self.session.pending["key"], self.session.pending["date"]
-            self.session.doses[key] = administered
+            try:
+                self.service.save_dose(self.session.doses, key, administered)
+            except MockServiceError:
+                return "The mock history service is unavailable. No dose was saved. Reply yes to retry or no to cancel."
             self.session.pending = None
             return f"Recorded {key[0]} dose {key[1]} on {administered.isoformat()} for {self.session.child_name or 'the child'}."
         if re.search(r"\b(no|cancel)\b", data.get("text", ""), re.I) and self.session.pending:
             self.session.pending = None
             return "Cancelled. The vaccination history is unchanged."
+        if re.search(r"\b(change|correct|make)\s+it\b", data.get("text", ""), re.I) and not self.session.focused_dose:
+            return "Which vaccine and dose do you want to correct? Include its name, dose number, and new date."
         if data.get("child_name"):
             self.session.child_name = data["child_name"]
         if "birth_date" in data:

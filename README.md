@@ -30,7 +30,7 @@ Dates accepted in messages are `YYYY-MM-DD`, `DD-MM-YYYY`, or `DD/MM/YYYY`. Chat
 
 ## Tests
 
-From the project root run `python3 -m unittest discover -s tests -v`. The tests exercise due calculation, confirmed recording, correction, invalid dates, future dates, unknown vaccines, and an empty due list.
+From the project root run `python3 -m unittest discover -s tests -v`. The tests exercise due calculation, confirmed recording, correction, invalid dates, future dates, unknown vaccines, ambiguous references, mock service errors, and an empty due list.
 
 ## Architecture
 
@@ -41,7 +41,7 @@ flowchart LR
   D --> V[Validation against synthetic schedule]
   V -->|Due query| C[Due-dose calculator]
   V -->|Record or correction| M[Confirmation gate]
-  M -->|Confirmed| R[Mock history store]
+  M -->|Confirmed| R[Mock history service]
   C --> G[Response and review summary]
   R --> G
 ```
@@ -59,7 +59,7 @@ The schedule is loaded from JSON. `VaccineAssistant.reply` extracts supported de
 | UC5 | Parent gives unknown vaccine or malformed/future/too-early date | Explain the validation failure and leave history unchanged | unknown, bad-date, future-date, minimum-age tests |
 | UC6 | No currently due doses remain | Report no due doses | `test_no_due_when_all_due_doses_recorded` |
 
-The test suite has fifteen tests. Capture actual notebook or terminal transcripts and screenshots in BITS Prayogshala for the report. Do not present planned outputs as execution evidence. A report structure matched to the PDF rubric is in `docs/report_draft.md`.
+The test suite has seventeen tests. Run the notebook and capture five complete conversation transcripts, test outputs, and labeled screenshots in BITS Prayogshala for the final report.
 
 ## Four-member ownership and demonstration record
 
@@ -74,7 +74,7 @@ Fill this table with your team's actual work. Each person should make and be abl
 
 ## Reproducibility and current limits
 
-This implementation uses Python standard library only. Record Python version and actual environment in the report. The sample schedule has fixed ages and no medical validity claims. Session state lasts only for the current process. Parsing supports a small set of English patterns. There is no authentication or persistent database. These are current Phase I limits, and the app should only be demonstrated with synthetic records.
+This implementation uses Python standard library only. Record Python version and actual environment in the report. The sample schedule has fixed ages and no medical validity claims. Session state lasts only for the current process. Parsing supports a small set of English patterns. The mock backend can simulate a write error. There is no authentication or persistent database. These are current Phase I limits, and the app should only be demonstrated with synthetic records.
 
 ## Report evidence still to add
 
