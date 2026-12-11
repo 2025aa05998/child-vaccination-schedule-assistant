@@ -1,0 +1,21 @@
+{
+  "schedule_name": "Synthetic project schedule v1",
+  "notice": "Educational mock data only. This is not medical guidance. Follow advice from a qualified healthcare professional and your local immunization schedule.",
+  "vaccines": [
+    {"name":"HepB","dose":"1","due_age_days":0,"valid_age_days":0,"min_interval_from_previous_days":0},
+    {"name":"DTaP","dose":"1","due_age_days":60,"valid_age_days":60,"min_interval_from_previous_days":0},
+    {"name":"IPV","dose":"1","due_age_days":60,"valid_age_days":60,"min_interval_from_previous_days":0},
+    {"name":"Hib","dose":"1","due_age_days":60,"valid_age_days":60,"min_interval_from_previous_days":0},
+    {"name":"PCV","dose":"1","due_age_days":60,"valid_age_days":60,"min_interval_from_previous_days":0},
+    {"name":"Rotavirus","dose":"1","due_age_days":60,"valid_age_days":60,"min_interval_from_previous_days":0},
+    {"name":"DTaP","dose":"2","due_age_days":120,"valid_age_days":120,"min_interval_from_previous_days":28},
+    {"name":"IPV","dose":"2","due_age_days":120,"valid_age_days":120,"min_interval_from_previous_days":28},
+    {"name":"Hib","dose":"2","due_age_days":120,"valid_age_days":120,"min_interval_from_previous_days":28},
+    {"name":"PCV","dose":"2","due_age_days":120,"valid_age_days":120,"min_interval_from_previous_days":28},
+    {"name":"Rotavirus","dose":"2","due_age_days":120,"valid_age_days":120,"min_interval_from_previous_days":28},
+    {"name":"DTaP","dose":"3","due_age_days":180,"valid_age_days":180,"min_interval_from_previous_days":28},
+    {"name":"IPV","dose":"3","due_age_days":180,"valid_age_days":180,"min_interval_from_previous_days":28},
+    {"name":"Hib","dose":"3","due_age_days":180,"valid_age_days":180,"min_interval_from_previous_days":28},
+    {"name":"PCV","dose":"3","due_age_days":180,"valid_age_days":180,"min_interval_from_previous_days":28}
+  ]
+}

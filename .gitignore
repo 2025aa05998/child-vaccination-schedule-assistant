@@ -1,0 +1,21 @@
+# Python and Jupyter generated files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Local editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+
+# Course handout and unfinished local report draft
+Conversational_AI_Assignment-1_VS.pdf
+docs/report_draft.md
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
