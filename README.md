@@ -1,5 +1,6 @@
 # Group 148: Child Vaccination Schedule Assistant
 
+
 A rule-based conversational assistant for parents. It extracts supported details from messages, keeps the child's synthetic history in session memory, calculates due doses from a JSON schedule, asks before recording or correcting a dose, and reports the current record.
 
 **Important:** `data/sample_schedule.json` is synthetic educational data and is not a clinical schedule or medical advice. Do not use it to make healthcare decisions. The schedule requires review by course staff before submission.
